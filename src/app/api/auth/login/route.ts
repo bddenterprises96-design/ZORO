@@ -3,12 +3,13 @@ import { NextResponse } from "next/server";
 import { apiErrorResponse, ApiError, readJson } from "@/lib/api";
 import { attachGuestCartToUser } from "@/lib/cart";
 import { createUserSession } from "@/lib/auth";
-import { prisma } from "@/lib/db";
+import { getPrisma } from "@/lib/db";
 import { loginSchema } from "@/lib/validation";
 
 export async function POST(request: Request) {
   try {
     const input = await readJson(request, loginSchema);
+    const prisma = await getPrisma();
     const user = await prisma.user.findUnique({
       where: { email: input.email.toLowerCase() },
     });

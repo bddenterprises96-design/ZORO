@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { randomBytes } from "node:crypto";
 import { ApiError } from "@/lib/api";
 import { getCurrentUser, hashToken } from "@/lib/auth";
-import { prisma } from "@/lib/db";
+import { getPrisma } from "@/lib/db";
 import type { addCartItemSchema } from "@/lib/validation";
 import type { z } from "zod";
 
@@ -12,6 +12,7 @@ const CART_COOKIE = "my_store_cart";
 const CART_COOKIE_AGE = 60 * 60 * 24 * 365;
 
 async function getOrCreateCartId() {
+  const prisma = await getPrisma();
   const cookieStore = await cookies();
   const user = await getCurrentUser();
   const guestToken = cookieStore.get(CART_COOKIE)?.value;
@@ -101,6 +102,7 @@ export async function attachGuestCartToUser(userId: string) {
   const guestToken = cookieStore.get(CART_COOKIE)?.value;
   if (!guestToken) return;
 
+  const prisma = await getPrisma();
   const guestCart = await prisma.cart.findUnique({
     where: { guestTokenHash: hashToken(guestToken) },
     select: { id: true },
@@ -155,6 +157,7 @@ export async function attachGuestCartToUser(userId: string) {
 
 export async function getActiveCart() {
   const id = await getOrCreateCartId();
+  const prisma = await getPrisma();
   const cart = await prisma.cart.findUnique({
     where: { id },
     include: {
@@ -207,6 +210,7 @@ export async function getCartDTO() {
 export async function addCartItem(
   input: z.infer<typeof addCartItemSchema>,
 ) {
+  const prisma = await getPrisma();
   const productLookup = input.productSlug
     ? { slug: input.productSlug }
     : input.sku
@@ -248,6 +252,7 @@ export async function addCartItem(
 }
 
 export async function updateCartItem(productId: string, quantity: number) {
+  const prisma = await getPrisma();
   const cartId = await getOrCreateCartId();
   const item = await prisma.cartItem.findUnique({
     where: { cartId_productId: { cartId, productId } },
@@ -268,6 +273,7 @@ export async function updateCartItem(productId: string, quantity: number) {
 }
 
 export async function removeCartItem(productId: string) {
+  const prisma = await getPrisma();
   const cartId = await getOrCreateCartId();
   const result = await prisma.cartItem.deleteMany({
     where: { cartId, productId },
@@ -277,6 +283,7 @@ export async function removeCartItem(productId: string) {
 }
 
 export async function clearCart() {
+  const prisma = await getPrisma();
   const cartId = await getOrCreateCartId();
   await prisma.cartItem.deleteMany({ where: { cartId } });
   return getCartDTO();

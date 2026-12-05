@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import Container from "@/components/ui/Container";
 import Input from "@/components/ui/Input";
@@ -28,6 +29,7 @@ async function SearchResults({
 }: {
   searchParams: PageProps<"/search">["searchParams"];
 }) {
+  await connection();
   const { q } = await searchParams;
   const query = typeof q === "string" ? q.trim() : "";
   const products = query ? await getProducts() : [];

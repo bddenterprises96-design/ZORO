@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import Link from "next/link";
 import ProductFilters from "@/components/products/ProductFilters";
@@ -21,6 +22,7 @@ async function CategoryContent({
 }: {
   params: PageProps<"/category/[slug]">["params"];
 }) {
+  await connection();
   const { slug } = await params;
   const [category, categoryProducts] = await Promise.all([
     getCategoryBySlug(slug),

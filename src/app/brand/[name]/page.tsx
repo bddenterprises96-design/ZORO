@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import ProductGrid from "@/components/products/ProductGrid";
 import Container from "@/components/ui/Container";
@@ -19,6 +20,7 @@ async function BrandContent({
 }: {
   params: PageProps<"/brand/[name]">["params"];
 }) {
+  await connection();
   const { name: brandSlug } = await params;
   const brands = await getBrands();
   const brand = brands.find(

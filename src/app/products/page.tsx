@@ -1,10 +1,21 @@
 import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import ProductFilters from "@/components/products/ProductFilters";
 import ProductGrid from "@/components/products/ProductGrid";
 import Container from "@/components/ui/Container";
 import { getProducts } from "@/lib/catalog";
 
-export default async function ProductsPage() {
+export default function ProductsPage() {
+  return (
+    <Suspense fallback={<main className="py-12 text-center text-slate-600">Loading products…</main>}>
+      <ProductsContent />
+    </Suspense>
+  );
+}
+
+async function ProductsContent() {
+  await connection();
   const products = await getProducts();
 
   return (

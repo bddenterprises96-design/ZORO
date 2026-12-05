@@ -3,7 +3,7 @@ import "server-only";
 import { createHash, randomBytes } from "node:crypto";
 import { cache } from "react";
 import { cookies } from "next/headers";
-import { prisma } from "@/lib/db";
+import { getPrisma } from "@/lib/db";
 
 const SESSION_COOKIE = "my_store_session";
 const SESSION_LIFETIME_MS = 1000 * 60 * 60 * 24 * 14;
@@ -23,6 +23,7 @@ export const getCurrentUser = cache(async (): Promise<AuthUser | null> => {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
 
+  const prisma = await getPrisma();
   const session = await prisma.session.findUnique({
     where: { tokenHash: hashToken(token) },
     select: {
@@ -45,6 +46,7 @@ export const getCurrentUser = cache(async (): Promise<AuthUser | null> => {
 });
 
 export async function createUserSession(userId: string) {
+  const prisma = await getPrisma();
   const token = randomBytes(32).toString("base64url");
   const expiresAt = new Date(Date.now() + SESSION_LIFETIME_MS);
 
@@ -66,6 +68,7 @@ export async function destroyUserSession() {
   const token = cookieStore.get(SESSION_COOKIE)?.value;
 
   if (token) {
+    const prisma = await getPrisma();
     await prisma.session.deleteMany({ where: { tokenHash: hashToken(token) } });
   }
 

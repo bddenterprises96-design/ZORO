@@ -1,7 +1,6 @@
 import "server-only";
 
-import { cacheLife, cacheTag } from "next/cache";
-import { prisma } from "@/lib/db";
+import { getPrisma } from "@/lib/db";
 import type { Product } from "@/types/product";
 
 function toProduct(product: {
@@ -33,9 +32,7 @@ function toProduct(product: {
 }
 
 export async function getProducts() {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("catalog");
+  const prisma = await getPrisma();
 
   const products = await prisma.product.findMany({
     where: { active: true, category: { active: true } },
@@ -47,9 +44,7 @@ export async function getProducts() {
 }
 
 export async function getProductBySlug(slug: string) {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("catalog");
+  const prisma = await getPrisma();
 
   const product = await prisma.product.findFirst({
     where: { slug, active: true, category: { active: true } },
@@ -60,9 +55,7 @@ export async function getProductBySlug(slug: string) {
 }
 
 export async function getCategories() {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("catalog");
+  const prisma = await getPrisma();
 
   return prisma.category.findMany({
     where: { active: true },
@@ -72,9 +65,7 @@ export async function getCategories() {
 }
 
 export async function getCategoryBySlug(slug: string) {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("catalog");
+  const prisma = await getPrisma();
 
   const category = await prisma.category.findFirst({
     where: { slug, active: true },
@@ -85,9 +76,7 @@ export async function getCategoryBySlug(slug: string) {
 }
 
 export async function getProductsByCategory(slug: string) {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("catalog");
+  const prisma = await getPrisma();
 
   const products = await prisma.product.findMany({
     where: {
@@ -102,9 +91,7 @@ export async function getProductsByCategory(slug: string) {
 }
 
 export async function getBrands() {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("catalog");
+  const prisma = await getPrisma();
 
   const products = await prisma.product.findMany({
     where: { active: true, category: { active: true } },
@@ -117,9 +104,7 @@ export async function getBrands() {
 }
 
 export async function getProductsByBrand(brandName: string) {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("catalog");
+  const prisma = await getPrisma();
 
   const products = await prisma.product.findMany({
     where: {

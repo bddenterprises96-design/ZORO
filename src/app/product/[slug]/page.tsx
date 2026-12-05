@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import Container from "@/components/ui/Container";
@@ -22,6 +23,7 @@ async function ProductContent({
 }: {
   params: PageProps<"/product/[slug]">["params"];
 }) {
+  await connection();
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) notFound();

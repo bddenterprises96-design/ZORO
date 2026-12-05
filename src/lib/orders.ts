@@ -1,17 +1,17 @@
 import "server-only";
 
 import { randomBytes } from "node:crypto";
-import { revalidateTag } from "next/cache";
 import { ApiError } from "@/lib/api";
 import { getActiveCart } from "@/lib/cart";
 import { getCurrentUser } from "@/lib/auth";
-import { prisma } from "@/lib/db";
+import { getPrisma } from "@/lib/db";
 import type { checkoutSchema } from "@/lib/validation";
 import type { z } from "zod";
 
 export async function createDemoOrder(
   input: z.infer<typeof checkoutSchema>,
 ) {
+  const prisma = await getPrisma();
   const [cart, user] = await Promise.all([getActiveCart(), getCurrentUser()]);
   if (cart.items.length === 0) throw new ApiError("Your cart is empty.", 400);
 
@@ -83,11 +83,11 @@ export async function createDemoOrder(
     return order;
   });
 
-  revalidateTag("catalog", "max");
   return order;
 }
 
 export async function getCurrentUserOrders(userId: string) {
+  const prisma = await getPrisma();
   return prisma.order.findMany({
     where: { userId },
     include: { items: true },

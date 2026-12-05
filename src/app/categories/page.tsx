@@ -1,8 +1,19 @@
 import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import Container from "@/components/ui/Container";
 import { getCategories, getProducts } from "@/lib/catalog";
 
-export default async function CategoriesPage() {
+export default function CategoriesPage() {
+  return (
+    <Suspense fallback={<main className="py-8 text-center text-slate-600">Loading departments…</main>}>
+      <CategoriesContent />
+    </Suspense>
+  );
+}
+
+async function CategoriesContent() {
+  await connection();
   const [categories, products] = await Promise.all([getCategories(), getProducts()]);
   const productCounts = new Map<string, number>();
   for (const product of products) {

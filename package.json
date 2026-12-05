@@ -7,15 +7,27 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:types": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
+    "db:seed:d1": "tsx prisma/seed-d1.ts",
+    "db:seed:d1:local": "npm run db:seed:d1 && wrangler d1 execute zoro-store --local --file .wrangler/seed.sql",
+    "db:seed:d1:remote": "npm run db:seed:d1 && wrangler d1 execute zoro-store --remote --file .wrangler/seed.sql",
+    "db:migrate:d1:local": "wrangler d1 migrations apply zoro-store --local",
+    "db:migrate:d1:remote": "wrangler d1 migrations apply zoro-store --remote",
+    "db:setup:d1:local": "npm run db:migrate:d1:local && npm run db:seed:d1:local",
     "db:setup": "npm run db:generate && npm run db:push && npm run db:seed"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
+    "@prisma/adapter-d1": "^6.19.0",
     "@prisma/client": "^6.19.0",
     "bcryptjs": "^3.0.3",
     "next": "16.5.0",
@@ -33,6 +45,7 @@
     "prisma": "^6.19.0",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.171.0"
   }
 }

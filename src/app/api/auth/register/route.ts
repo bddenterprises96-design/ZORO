@@ -4,12 +4,13 @@ import { Prisma } from "@prisma/client";
 import { apiErrorResponse, ApiError, readJson } from "@/lib/api";
 import { attachGuestCartToUser } from "@/lib/cart";
 import { createUserSession } from "@/lib/auth";
-import { prisma } from "@/lib/db";
+import { getPrisma } from "@/lib/db";
 import { registerSchema } from "@/lib/validation";
 
 export async function POST(request: Request) {
   try {
     const input = await readJson(request, registerSchema);
+    const prisma = await getPrisma();
     const user = await prisma.user.create({
       data: {
         name: input.name,

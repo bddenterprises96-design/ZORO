@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
-import { revalidateTag } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { apiErrorResponse, ApiError, readJson } from "@/lib/api";
 import { requireAdmin } from "@/lib/auth";
-import { prisma } from "@/lib/db";
+import { getPrisma } from "@/lib/db";
 import { orderStatusSchema } from "@/lib/validation";
 
 type RouteContext = { params: Promise<{ id: string }> };
@@ -13,6 +12,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     if (!(await requireAdmin())) throw new ApiError("Administrator access required.", 403);
     const { id } = await context.params;
     const input = await readJson(request, orderStatusSchema);
+    const prisma = await getPrisma();
     const order = await prisma.$transaction(async (transaction) => {
       const current = await transaction.order.findUnique({
         where: { id },
@@ -43,7 +43,6 @@ export async function PATCH(request: Request, context: RouteContext) {
         select: { id: true, orderNumber: true, status: true },
       });
     });
-    if (input.status === "CANCELED") revalidateTag("catalog", "max");
     return NextResponse.json({ order });
   } catch (error) {
     if (
