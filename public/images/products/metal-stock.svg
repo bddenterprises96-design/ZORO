@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <path d="m125 310 280-150 75 40-280 150z" fill="#94a3b8"/>
+  <path d="m125 310v48l75 40v-48z" fill="#475569"/>
+  <path d="m200 350 280-150v48L200 398z" fill="#64748b"/>
+  <path d="m170 250 280-150 75 40-280 150z" fill="#cbd5e1"/>
+  <path d="m170 250v48l75 40v-48z" fill="#64748b"/>
+  <path d="m245 290 280-150v48L245 338z" fill="#94a3b8"/>
+  <path d="m210 180 250-120 55 30-250 120z" fill="#e2e8f0"/>
+  <path d="m210 180v45l55 30v-45z" fill="#64748b"/>
+  <path d="m265 210 250-120v45L265 255z" fill="#94a3b8"/>
+  <path d="M110 405h420" stroke="#334155" stroke-linecap="round" stroke-width="15"/>
+</svg>

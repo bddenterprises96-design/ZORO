@@ -1,0 +1,27 @@
+import Link from "next/link";
+import ProductFilters from "@/components/products/ProductFilters";
+import ProductGrid from "@/components/products/ProductGrid";
+import Container from "@/components/ui/Container";
+import { getProducts } from "@/lib/catalog";
+
+export default async function ProductsPage() {
+  const products = await getProducts();
+
+  return (
+    <main className="py-12">
+      <Container>
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <h1 className="text-3xl font-bold">All products</h1>
+          <Link className="text-sm font-semibold text-[#087b8c] underline" href="/quick-order">
+            Quick order by SKU
+          </Link>
+        </div>
+        <ProductFilters />
+        <p className="mt-5 text-sm text-slate-500">{products.length} products available</p>
+        <div className="mt-8">
+          <ProductGrid products={products} showAddToCart />
+        </div>
+      </Container>
+    </main>
+  );
+}

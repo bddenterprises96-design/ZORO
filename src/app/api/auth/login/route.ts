@@ -1,0 +1,28 @@
+import { compare } from "bcryptjs";
+import { NextResponse } from "next/server";
+import { apiErrorResponse, ApiError, readJson } from "@/lib/api";
+import { attachGuestCartToUser } from "@/lib/cart";
+import { createUserSession } from "@/lib/auth";
+import { prisma } from "@/lib/db";
+import { loginSchema } from "@/lib/validation";
+
+export async function POST(request: Request) {
+  try {
+    const input = await readJson(request, loginSchema);
+    const user = await prisma.user.findUnique({
+      where: { email: input.email.toLowerCase() },
+    });
+
+    if (!user || !(await compare(input.password, user.passwordHash))) {
+      throw new ApiError("Email or password is incorrect.", 401);
+    }
+
+    await createUserSession(user.id);
+    await attachGuestCartToUser(user.id);
+    return NextResponse.json({
+      user: { id: user.id, name: user.name, email: user.email, role: user.role },
+    });
+  } catch (error) {
+    return apiErrorResponse(error);
+  }
+}
