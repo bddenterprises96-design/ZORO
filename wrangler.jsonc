@@ -18,7 +18,7 @@
     {
       "binding": "DB",
       "database_name": "zoro-store",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "f72a1619-237f-4892-9880-f1d162e920ff",
       "migrations_dir": "prisma/migrations"
     }
   ]
