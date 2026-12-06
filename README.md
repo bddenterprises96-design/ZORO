@@ -28,7 +28,13 @@ npm run db:migrate:d1:remote
 npm run db:seed:d1:remote
 ```
 
-In Cloudflare Workers Builds, set the root directory to `/` and use `npm run cf:deploy` as the deploy command. This script builds the OpenNext Worker before deploying it, so the compiled `.open-next` config is present. If you configure a separate build step, use `npm run cf:build`; do not use `npm run build`, which only builds Next.js output and does not create the Cloudflare Worker bundle. Avoid using `npx wrangler deploy` by itself unless the OpenNext build has already completed in the same build environment.
+In Cloudflare Workers Builds, open the `orvik` Worker and set **Settings > Build** as follows:
+
+- Root directory: `/`
+- Build command: `npm run cf:build`
+- Deploy command: `npx wrangler deploy`
+
+Do not use `npm run build` as the Cloudflare build command: it only builds Next.js output and does not create the `.open-next` Worker bundle. Keep the build and deploy commands in the same Workers Builds job so Wrangler can deploy the generated bundle. For a manual deployment outside Workers Builds, use `npm run cf:deploy`.
 
 To grant administrator access, register an account and update its role in D1:
 
