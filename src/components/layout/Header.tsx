@@ -11,8 +11,8 @@ export default function Header() {
     <header className="border-b border-slate-200 bg-white">
       <TopBar />
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-5 px-5 py-4 lg:flex-nowrap lg:px-8">
-        <Link aria-label="My Store home" className="shrink-0" href="/">
-          <Image src="/logo.svg" alt="My Store" width={145} height={36} priority />
+        <Link aria-label="ORVIK home" className="shrink-0" href="/">
+          <Image src="/logo.svg" alt="ORVIK" width={145} height={36} priority />
         </Link>
         <Link className="hidden shrink-0 items-center gap-1 text-[11px] font-semibold text-slate-600 sm:flex" href="/account">
           <span className="text-[#087b8c]">●</span> Business account

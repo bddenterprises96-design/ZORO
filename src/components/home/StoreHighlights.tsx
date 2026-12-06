@@ -5,7 +5,7 @@ import Container from "@/components/ui/Container";
 
 const highlights = [
   { title: "Recently viewed and more", product: products[0], note: "Popular in power tools" },
-  { title: "New at My Store", product: products[1], note: "Explore new arrivals" },
+  { title: "New at ORVIK", product: products[1], note: "Explore new arrivals" },
   { title: "Stock up on essentials", product: products[2], note: "Workplace favorites" },
   { title: "Most purchased this month", product: products[0], note: "Customer top pick" },
 ];

@@ -6,12 +6,12 @@ export default function AboutPage() {
     <main>
       <section className="bg-[#075367] py-16 text-white">
         <Container>
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-cyan-200">About My Store</p>
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-cyan-200">About ORVIK</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">
             Practical supplies for the work you do.
           </h1>
           <p className="mt-5 max-w-2xl leading-7 text-white/80">
-            My Store helps makers, tradespeople, and homeowners find tools and
+            ORVIK helps makers, tradespeople, and homeowners find tools and
             everyday supplies for projects at work, at home, and everywhere in between.
           </p>
         </Container>

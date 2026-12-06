@@ -51,7 +51,7 @@ model Product {
   slug        String     @unique
   name        String
   description String
-  brand       String     @default("My Store")
+  brand       String     @default("ORVIK")
   priceCents  Int
   image       String
   stock       Int        @default(0)

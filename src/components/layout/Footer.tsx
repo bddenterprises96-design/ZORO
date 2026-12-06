@@ -107,7 +107,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-6 py-4 text-[10px] text-white/55 lg:px-8">
-        <span>© My Store. All rights reserved.</span>
+        <span>© ORVIK. All rights reserved.</span>
         <div className="flex gap-4">
           <Link href="/about">Terms & conditions</Link>
           <Link href="/about">Privacy policy</Link>

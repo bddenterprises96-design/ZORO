@@ -2,6 +2,7 @@ import { hash } from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
 import { categories } from "../src/data/categories";
 import { products } from "../src/data/products";
+import { SITE_NAME } from "../src/lib/constants";
 
 const prisma = new PrismaClient();
 
@@ -38,6 +39,7 @@ async function seed() {
       update: {
         name: product.name,
         description: product.description,
+        brand: product.brand ?? SITE_NAME,
         priceCents: Math.round(product.price * 100),
         image: product.image,
         categoryId,
@@ -48,6 +50,7 @@ async function seed() {
         slug: product.slug,
         name: product.name,
         description: product.description,
+        brand: product.brand ?? SITE_NAME,
         priceCents: Math.round(product.price * 100),
         image: product.image,
         stock: 50,

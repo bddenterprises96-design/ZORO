@@ -70,7 +70,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         {pending ? "Please wait…" : isRegister ? "Create account" : "Sign in"}
       </button>
       <p className="text-sm text-slate-600">
-        {isRegister ? "Already have an account?" : "New to My Store?"}{" "}
+        {isRegister ? "Already have an account?" : "New to ORVIK?"}{" "}
         <Link className="font-semibold text-[#087b8c] underline" href={isRegister ? "/login" : "/register"}>
           {isRegister ? "Sign in" : "Create an account"}
         </Link>

@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { categories } from "../src/data/categories";
 import { products } from "../src/data/products";
+import { SITE_NAME } from "../src/lib/constants";
 
 function sql(value: string | number | boolean) {
   if (typeof value === "number") return String(value);
@@ -20,7 +21,7 @@ for (const product of products) {
   const categoryId = `category-${product.categorySlug}`;
   statements.push(
     `INSERT INTO "Product" ("id", "sku", "slug", "name", "description", "brand", "priceCents", "image", "stock", "active", "categoryId", "createdAt", "updatedAt")
-VALUES (${sql(`product-${product.slug}`)}, ${sql(product.id.toUpperCase())}, ${sql(product.slug)}, ${sql(product.name)}, ${sql(product.description)}, ${sql(product.brand ?? "My Store")}, ${Math.round(product.price * 100)}, ${sql(product.image)}, 50, 1, ${sql(categoryId)}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+VALUES (${sql(`product-${product.slug}`)}, ${sql(product.id.toUpperCase())}, ${sql(product.slug)}, ${sql(product.name)}, ${sql(product.description)}, ${sql(product.brand ?? SITE_NAME)}, ${Math.round(product.price * 100)}, ${sql(product.image)}, 50, 1, ${sql(categoryId)}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
 ON CONFLICT("slug") DO UPDATE SET "name" = excluded."name", "description" = excluded."description", "brand" = excluded."brand", "priceCents" = excluded."priceCents", "image" = excluded."image", "categoryId" = excluded."categoryId", "active" = 1, "updatedAt" = CURRENT_TIMESTAMP;`,
   );
 }

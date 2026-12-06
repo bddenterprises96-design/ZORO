@@ -17,11 +17,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  applicationName: SITE_NAME,
   title: {
     default: SITE_NAME,
     template: `%s | ${SITE_NAME}`,
   },
-  description: "Shop professional tools, hardware, and supplies.",
+  description: "Shop tools, hardware, and workplace supplies at ORVIK.",
+  openGraph: {
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: "Tools, hardware, and workplace supplies for the work you do.",
+    type: "website",
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

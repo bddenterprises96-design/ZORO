@@ -70,7 +70,7 @@ export default function AccountDashboard() {
         <p>Loading your account…</p>
       ) : user ? (
         <section className="rounded-lg border border-slate-200 bg-white p-6">
-          <p className="text-sm font-bold uppercase tracking-wide text-[#087b8c]">My Store account</p>
+          <p className="text-sm font-bold uppercase tracking-wide text-[#087b8c]">ORVIK account</p>
           <h1 className="mt-2 text-3xl font-bold">Welcome, {user.name}</h1>
           <p className="mt-2 text-slate-600">{user.email}</p>
           <div className="mt-6 flex flex-wrap gap-3">

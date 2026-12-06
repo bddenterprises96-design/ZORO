@@ -7,6 +7,7 @@ import {
   readJson,
 } from "@/lib/api";
 import { requireAdmin } from "@/lib/auth";
+import { SITE_NAME } from "@/lib/constants";
 import { getPrisma } from "@/lib/db";
 import { productAdminSchema } from "@/lib/validation";
 
@@ -32,7 +33,7 @@ export async function PATCH(request: Request, context: RouteContext) {
         slug: input.slug,
         name: input.name,
         description: input.description,
-        brand: input.brand,
+        brand: input.brand || SITE_NAME,
         priceCents: input.priceCents,
         image: input.image,
         stock: input.stock,
