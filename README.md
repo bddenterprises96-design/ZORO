@@ -8,7 +8,7 @@ Install dependencies and configure Cloudflare D1:
 
 ```bash
 npm install
-npx wrangler d1 create zoro-store
+npx wrangler d1 create orvik
 ```
 
 Copy the `database_id` from Wrangler into `wrangler.jsonc`, replacing the placeholder. Create the local OpenNext environment file and initialize the local D1 database and sample catalog:
@@ -28,12 +28,12 @@ npm run db:migrate:d1:remote
 npm run db:seed:d1:remote
 ```
 
-In Cloudflare Workers Builds, set the root directory to `/`, the build command to `npm run cf:build`, and the deploy command to `npx wrangler deploy`. The standard `npm run build` command only builds Next.js output; it does not convert it to a Cloudflare Worker.
+In Cloudflare Workers Builds, set the root directory to `/` and use `npm run cf:deploy` as the deploy command. This script builds the OpenNext Worker before deploying it, so the compiled `.open-next` config is present. If you configure a separate build step, use `npm run cf:build`; do not use `npm run build`, which only builds Next.js output and does not create the Cloudflare Worker bundle. Avoid using `npx wrangler deploy` by itself unless the OpenNext build has already completed in the same build environment.
 
 To grant administrator access, register an account and update its role in D1:
 
 ```bash
-npx wrangler d1 execute zoro-store --remote --command "UPDATE User SET role = 'ADMIN' WHERE email = 'your-email@example.com'"
+npx wrangler d1 execute orvik --remote --command "UPDATE User SET role = 'ADMIN' WHERE email = 'your-email@example.com'"
 ```
 
 Set the optional `NEXT_PUBLIC_SOCIAL_*_URL` values to your store's social profiles to make the footer icons clickable.
