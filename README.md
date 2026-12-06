@@ -44,6 +44,8 @@ npx wrangler d1 execute orvik --remote --command "UPDATE User SET role = 'ADMIN'
 
 Set the optional `NEXT_PUBLIC_SOCIAL_*_URL` values to your store's social profiles to make the footer icons clickable.
 
+The footer payment marks use SVGs from `react-pay-icons` (MIT). The Stripe mark uses Font Awesome Free Brands (CC BY 4.0; attribution: Fonticons, Inc.).
+
 Checkout is intentionally demo-only: it creates an order and reserves stock but does not collect card data or process payment. Prisma's Cloudflare D1 adapter does not provide transaction guarantees, so checkout and stock updates are not suitable for real orders without additional transaction handling. Contact requests are stored in D1; an email delivery provider is not configured.
 
 ## Project structure

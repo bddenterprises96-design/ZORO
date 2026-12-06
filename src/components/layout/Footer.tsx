@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { faCcStripe } from "@fortawesome/free-brands-svg-icons";
+import { Amex, Applepay, Googlepay, Mastercard, Paypal, UnionPay, Visa } from "react-pay-icons";
 import NewsletterForm from "@/components/layout/NewsletterForm";
 
 const footerGroups = [
@@ -8,15 +10,28 @@ const footerGroups = [
   { title: "Connect", links: ["Customer support", "Contact us", "Business solutions"] },
 ];
 
+function StripePaymentMark() {
+  const [width, height, , , pathData] = faCcStripe.icon;
+  const paths = Array.isArray(pathData) ? pathData : [pathData];
+
+  return (
+    <span aria-hidden="true" className="grid h-9 w-[58px] shrink-0 place-items-center rounded bg-white">
+      <svg className="h-6 w-7 text-[#635bff]" fill="currentColor" viewBox={`0 0 ${width} ${height}`}>
+        {paths.map((path, index) => <path d={path} key={index} />)}
+      </svg>
+    </span>
+  );
+}
+
 const paymentMethods = [
-  { name: "Mastercard", mark: <span aria-hidden="true" className="relative flex w-12 items-center justify-center"><span className="h-5 w-5 rounded-full bg-[#eb001b]" /><span className="-ml-2 h-5 w-5 rounded-full bg-[#f79e1b] mix-blend-multiply" /></span> },
-  { name: "Visa", mark: <span aria-hidden="true" className="text-[17px] font-black italic tracking-tight text-[#1434cb]">VISA</span> },
-  { name: "PayPal", mark: <span aria-hidden="true" className="text-[14px] font-extrabold italic text-[#003087]">Pay<span className="text-[#009cde]">Pal</span></span> },
-  { name: "American Express", mark: <span aria-hidden="true" className="bg-[#2671bd] px-1.5 py-1 text-center text-[8px] font-black leading-[1.05] text-white">AMERICAN<br />EXPRESS</span> },
-  { name: "Stripe", mark: <span aria-hidden="true" className="text-[15px] font-bold tracking-tight text-[#635bff]">stripe</span> },
-  { name: "Google Pay", mark: <span aria-hidden="true" className="text-[12px] font-semibold"><span className="text-[#4285f4]">G</span> Pay</span> },
-  { name: "Apple Pay", mark: <span aria-hidden="true" className="text-[12px] font-semibold tracking-tight text-black">Apple Pay</span> },
-  { name: "UnionPay", mark: <span aria-hidden="true" className="rounded-sm bg-gradient-to-r from-[#e53b46] via-[#1476bd] to-[#16865b] px-1.5 py-1 text-[9px] font-bold text-white">UnionPay</span> },
+  { name: "Mastercard", mark: <Mastercard aria-hidden="true" className="h-9 w-[58px] shrink-0" /> },
+  { name: "Visa", mark: <Visa aria-hidden="true" className="h-9 w-[58px] shrink-0" /> },
+  { name: "PayPal", mark: <Paypal aria-hidden="true" className="h-9 w-[58px] shrink-0" /> },
+  { name: "American Express", mark: <Amex aria-hidden="true" className="h-9 w-[58px] shrink-0" /> },
+  { name: "Stripe", mark: <StripePaymentMark /> },
+  { name: "Google Pay", mark: <Googlepay aria-hidden="true" className="h-9 w-[58px] shrink-0" /> },
+  { name: "Apple Pay", mark: <Applepay aria-hidden="true" className="h-9 w-[58px] shrink-0" /> },
+  { name: "UnionPay", mark: <UnionPay aria-hidden="true" className="h-9 w-[58px] shrink-0" /> },
 ];
 
 const socialLinks = [
@@ -127,7 +142,7 @@ export default function Footer() {
             {paymentMethods.map(({ name, mark }) => (
               <li
                 aria-label={name}
-                className="grid h-9 min-w-[58px] place-items-center rounded bg-white px-2"
+                className="h-9 w-[58px] shrink-0"
                 key={name}
                 role="img"
               >
