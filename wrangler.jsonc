@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "orvik",
+  "name": "zoro",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-05",
   "compatibility_flags": ["nodejs_compat"],
@@ -11,14 +11,14 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "orvik"
+      "service": "zoro"
     }
   ],
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "orvik",
-      "database_id": "55b81b66-01ef-4ba3-8d05-75ec3492b639",
+      "database_name": "zoro-store",
+      "database_id": "f72a1619-237f-4892-9880-f1d162e920ff",
       "migrations_dir": "prisma/migrations"
     }
   ]

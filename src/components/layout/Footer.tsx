@@ -8,6 +8,17 @@ const footerGroups = [
   { title: "Connect", links: ["Customer support", "Contact us", "Business solutions"] },
 ];
 
+const paymentMethods = [
+  { name: "Mastercard", mark: <span aria-hidden="true" className="relative flex w-12 items-center justify-center"><span className="h-5 w-5 rounded-full bg-[#eb001b]" /><span className="-ml-2 h-5 w-5 rounded-full bg-[#f79e1b] mix-blend-multiply" /></span> },
+  { name: "Visa", mark: <span aria-hidden="true" className="text-[17px] font-black italic tracking-tight text-[#1434cb]">VISA</span> },
+  { name: "PayPal", mark: <span aria-hidden="true" className="text-[14px] font-extrabold italic text-[#003087]">Pay<span className="text-[#009cde]">Pal</span></span> },
+  { name: "American Express", mark: <span aria-hidden="true" className="bg-[#2671bd] px-1.5 py-1 text-center text-[8px] font-black leading-[1.05] text-white">AMERICAN<br />EXPRESS</span> },
+  { name: "Stripe", mark: <span aria-hidden="true" className="text-[15px] font-bold tracking-tight text-[#635bff]">stripe</span> },
+  { name: "Google Pay", mark: <span aria-hidden="true" className="text-[12px] font-semibold"><span className="text-[#4285f4]">G</span> Pay</span> },
+  { name: "Apple Pay", mark: <span aria-hidden="true" className="text-[12px] font-semibold tracking-tight text-black">Apple Pay</span> },
+  { name: "UnionPay", mark: <span aria-hidden="true" className="rounded-sm bg-gradient-to-r from-[#e53b46] via-[#1476bd] to-[#16865b] px-1.5 py-1 text-[9px] font-bold text-white">UnionPay</span> },
+];
+
 const socialLinks = [
   {
     label: "Facebook",
@@ -104,6 +115,26 @@ export default function Footer() {
               </div>
             ))}
           </div>
+        </div>
+      </div>
+      <div className="border-b border-white/10">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-6 py-5 lg:px-8">
+          <div>
+            <h2 className="text-xs font-bold">Payment methods</h2>
+            <p className="mt-1 text-[10px] text-white/55">Shown for reference. Demo checkout does not process payments.</p>
+          </div>
+          <ul aria-label="Payment methods shown" className="flex flex-wrap items-center gap-2">
+            {paymentMethods.map(({ name, mark }) => (
+              <li
+                aria-label={name}
+                className="grid h-9 min-w-[58px] place-items-center rounded bg-white px-2"
+                key={name}
+                role="img"
+              >
+                {mark}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-6 py-4 text-[10px] text-white/55 lg:px-8">
