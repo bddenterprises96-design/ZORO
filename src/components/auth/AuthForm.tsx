@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import Input from "@/components/ui/Input";
 import { useCart } from "@/hooks/useCart";
+import { announceAuthStateChanged } from "@/lib/auth-events";
 
 export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   const router = useRouter();
@@ -36,6 +37,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         return;
       }
 
+      announceAuthStateChanged();
       await refresh();
       router.push("/account");
       router.refresh();

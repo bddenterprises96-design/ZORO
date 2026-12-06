@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import ProductFilters from "@/components/products/ProductFilters";
 import ProductGrid from "@/components/products/ProductGrid";
 import Container from "@/components/ui/Container";
-import { getProducts } from "@/lib/catalog";
+import { getCategories, getProducts } from "@/lib/catalog";
 
 export default function ProductsPage() {
   return (
@@ -16,7 +16,10 @@ export default function ProductsPage() {
 
 async function ProductsContent() {
   await connection();
-  const products = await getProducts();
+  const [products, categories] = await Promise.all([
+    getProducts(),
+    getCategories(),
+  ]);
 
   return (
     <main className="py-12">
@@ -27,7 +30,7 @@ async function ProductsContent() {
             Quick order by SKU
           </Link>
         </div>
-        <ProductFilters />
+        <ProductFilters categories={categories} />
         <p className="mt-5 text-sm text-slate-500">{products.length} products available</p>
         <div className="mt-8">
           <ProductGrid products={products} showAddToCart />

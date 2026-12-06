@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCart } from "@/hooks/useCart";
 import Container from "@/components/ui/Container";
+import { announceAuthStateChanged } from "@/lib/auth-events";
 
 type User = { id: string; name: string; email: string; role: string };
 
@@ -52,6 +53,7 @@ export default function AccountDashboard() {
         setError("Sign out could not be completed. Please try again.");
         return;
       }
+      announceAuthStateChanged();
       await refresh().catch((cause: unknown) => {
         setError(cause instanceof Error ? cause.message : "The cart could not be refreshed.");
       });

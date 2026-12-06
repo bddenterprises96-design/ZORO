@@ -1,5 +1,5 @@
-import { connection, NextResponse } from "next/server";
-import { apiErrorResponse, ApiError } from "@/lib/api";
+import { connection } from "next/server";
+import { apiErrorResponse, ApiError, privateJson } from "@/lib/api";
 import { requireAdmin } from "@/lib/auth";
 import { getPrisma } from "@/lib/db";
 
@@ -13,7 +13,7 @@ export async function GET() {
       orderBy: { createdAt: "desc" },
       take: 100,
     });
-    return NextResponse.json({ orders });
+    return privateJson({ orders });
   } catch (error) {
     return apiErrorResponse(error);
   }

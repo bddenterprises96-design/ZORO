@@ -1,15 +1,64 @@
 import "server-only";
 
+import type { Prisma } from "@prisma/client";
 import { cookies } from "next/headers";
 import { randomBytes } from "node:crypto";
 import { ApiError } from "@/lib/api";
 import { getCurrentUser, hashToken } from "@/lib/auth";
 import { getPrisma } from "@/lib/db";
-import type { addCartItemSchema } from "@/lib/validation";
+import {
+  MAX_CART_ITEM_QUANTITY,
+  type addCartItemSchema,
+} from "@/lib/validation";
 import type { z } from "zod";
 
 const CART_COOKIE = "my_store_cart";
 const CART_COOKIE_AGE = 60 * 60 * 24 * 365;
+
+async function mergeGuestCartItems(
+  transaction: Prisma.TransactionClient,
+  guestCartId: string,
+  userCartId: string,
+) {
+  const guestItems = await transaction.cartItem.findMany({
+    where: { cartId: guestCartId },
+    include: { product: { select: { active: true, stock: true } } },
+  });
+
+  for (const item of guestItems) {
+    if (!item.product.active || item.product.stock < 1) continue;
+
+    const existing = await transaction.cartItem.findUnique({
+      where: {
+        cartId_productId: {
+          cartId: userCartId,
+          productId: item.productId,
+        },
+      },
+      select: { quantity: true },
+    });
+    const quantity = Math.min(
+      item.product.stock,
+      MAX_CART_ITEM_QUANTITY,
+      (existing?.quantity ?? 0) + item.quantity,
+    );
+
+    await transaction.cartItem.upsert({
+      where: {
+        cartId_productId: {
+          cartId: userCartId,
+          productId: item.productId,
+        },
+      },
+      update: { quantity },
+      create: {
+        cartId: userCartId,
+        productId: item.productId,
+        quantity,
+      },
+    });
+  }
+}
 
 async function getOrCreateCartId() {
   const prisma = await getPrisma();
@@ -48,27 +97,7 @@ async function getOrCreateCartId() {
 
       if (guestCart && guestCart.id !== cartId) {
         await prisma.$transaction(async (transaction) => {
-          const guestItems = await transaction.cartItem.findMany({
-            where: { cartId: guestCart.id },
-          });
-
-          for (const item of guestItems) {
-            await transaction.cartItem.upsert({
-              where: {
-                cartId_productId: {
-                  cartId,
-                  productId: item.productId,
-                },
-              },
-              update: { quantity: { increment: item.quantity } },
-              create: {
-                cartId,
-                productId: item.productId,
-                quantity: item.quantity,
-              },
-            });
-          }
-
+          await mergeGuestCartItems(transaction, guestCart.id, cartId);
           await transaction.cart.delete({ where: { id: guestCart.id } });
         });
       }
@@ -127,27 +156,7 @@ export async function attachGuestCartToUser(userId: string) {
     }
 
     if (userCart.id !== guestCart.id) {
-      const guestItems = await transaction.cartItem.findMany({
-        where: { cartId: guestCart.id },
-      });
-
-      for (const item of guestItems) {
-        await transaction.cartItem.upsert({
-          where: {
-            cartId_productId: {
-              cartId: userCart.id,
-              productId: item.productId,
-            },
-          },
-          update: { quantity: { increment: item.quantity } },
-          create: {
-            cartId: userCart.id,
-            productId: item.productId,
-            quantity: item.quantity,
-          },
-        });
-      }
-
+      await mergeGuestCartItems(transaction, guestCart.id, userCart.id);
       await transaction.cart.delete({ where: { id: guestCart.id } });
     }
   });

@@ -1,11 +1,11 @@
-import { connection, NextResponse } from "next/server";
-import { apiErrorResponse } from "@/lib/api";
+import { connection } from "next/server";
+import { apiErrorResponse, privateJson } from "@/lib/api";
 import { getCurrentUser } from "@/lib/auth";
 
 export async function GET() {
   await connection();
   try {
-    return NextResponse.json({ user: await getCurrentUser() });
+    return privateJson({ user: await getCurrentUser() });
   } catch (error) {
     return apiErrorResponse(error);
   }

@@ -1,43 +1,45 @@
-import Link from "next/link";
-import { getCategories } from "@/lib/catalog";
+"use client";
 
-export default async function ProductFilters({
+import { useRouter } from "next/navigation";
+
+type CategoryOption = {
+  slug: string;
+  name: string;
+};
+
+export default function ProductFilters({
+  categories,
   currentSlug,
   vertical = false,
 }: {
+  categories: CategoryOption[];
   currentSlug?: string;
   vertical?: boolean;
 }) {
-  const categories = await getCategories();
-  const linkClass = (selected: boolean) =>
-    `rounded-full border px-3 py-2 text-sm transition ${
-      selected
-        ? "border-[#075367] bg-[#075367] font-semibold text-white"
-        : "border-slate-200 bg-white text-slate-700 hover:border-[#087b8c] hover:text-[#075367]"
-    }`;
+  const router = useRouter();
+
+  function selectCategory(slug: string) {
+    router.push(slug ? `/category/${encodeURIComponent(slug)}` : "/products");
+  }
 
   return (
-    <nav
-      aria-label="Filter by department"
-      className={vertical ? "flex flex-col gap-2" : "flex flex-wrap gap-2"}
-    >
-      <Link
-        aria-current={currentSlug ? undefined : "page"}
-        className={linkClass(!currentSlug)}
-        href="/products"
-      >
-        All departments
-      </Link>
-      {categories.map((category) => (
-        <Link
-          aria-current={currentSlug === category.slug ? "page" : undefined}
-          className={linkClass(currentSlug === category.slug)}
-          href={`/category/${category.slug}`}
-          key={category.slug}
+    <div className={vertical ? "w-full" : "w-full max-w-sm"}>
+      <label className="block text-sm font-semibold text-slate-700">
+        <span className="mb-2 block">Choose one department</span>
+        <select
+          aria-label="Filter by department"
+          className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-800 outline-none transition focus:border-[#087b8c] focus:ring-2 focus:ring-[#087b8c]/20"
+          onChange={(event) => selectCategory(event.currentTarget.value)}
+          value={currentSlug ?? ""}
         >
-          {category.name}
-        </Link>
-      ))}
-    </nav>
+          <option value="">All departments</option>
+          {categories.map((category) => (
+            <option key={category.slug} value={category.slug}>
+              {category.name}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NewsletterForm from "@/components/layout/NewsletterForm";
 
 const footerGroups = [
   { title: "Information", links: ["About us", "Accessibility", "Careers", "Contact", "Privacy policy"] },
@@ -58,11 +59,7 @@ export default function Footer() {
             <p className="mt-2 max-w-sm text-xs leading-relaxed text-white/65">
               Get product news and useful updates for your business.
             </p>
-            <div className="mt-4 flex max-w-sm">
-              <label className="sr-only" htmlFor="footer-email">Email address</label>
-              <input className="min-w-0 flex-1 rounded-l border border-white/20 bg-white px-3 py-2 text-sm text-slate-900 outline-none" disabled id="footer-email" name="email" placeholder="Email updates coming soon" type="email" />
-              <button className="cursor-not-allowed rounded-r bg-slate-500 px-4 text-xs font-bold text-white" disabled type="button">Sign up</button>
-            </div>
+            <NewsletterForm />
             <div className="mt-6">
               <h3 className="text-xs font-bold">Connect with us</h3>
               <ul aria-label="Social media" className="mt-3 flex gap-3">

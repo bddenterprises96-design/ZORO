@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <rect x="72" y="86" width="496" height="308" rx="28" fill="#f1f5f9"/>
+  <rect x="144" y="147" width="352" height="194" rx="15" fill="#fff" stroke="#94a3b8" stroke-width="10"/>
+  <path d="M172 178h296m-296 24h296m-296 76h296m-296 24h296" stroke="#ef4444" stroke-width="5"/>
+  <path d="M202 216v42m40-42v42m40-42v42m40-42v42m40-42v42m40-42v42m40-42v42" stroke="#cbd5e1" stroke-width="5"/>
+  <g fill="#475569">
+    <circle cx="202" cy="216" r="5"/><circle cx="242" cy="216" r="5"/><circle cx="282" cy="216" r="5"/><circle cx="322" cy="216" r="5"/><circle cx="362" cy="216" r="5"/><circle cx="402" cy="216" r="5"/><circle cx="442" cy="216" r="5"/>
+    <circle cx="202" cy="258" r="5"/><circle cx="242" cy="258" r="5"/><circle cx="282" cy="258" r="5"/><circle cx="322" cy="258" r="5"/><circle cx="362" cy="258" r="5"/><circle cx="402" cy="258" r="5"/><circle cx="442" cy="258" r="5"/>
+  </g>
+  <path d="M214 152c-12-34 20-40 34-4m60 0c-12-35 22-38 34-2m59 0c-10-29 17-34 30-7" fill="none" stroke="#2563eb" stroke-linecap="round" stroke-width="8"/>
+</svg>

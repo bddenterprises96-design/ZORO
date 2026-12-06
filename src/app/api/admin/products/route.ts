@@ -1,6 +1,12 @@
-import { connection, NextResponse } from "next/server";
+import { connection } from "next/server";
 import { Prisma } from "@prisma/client";
-import { apiErrorResponse, ApiError, readJson } from "@/lib/api";
+import {
+  apiErrorResponse,
+  ApiError,
+  assertSameOrigin,
+  privateJson,
+  readJson,
+} from "@/lib/api";
 import { requireAdmin } from "@/lib/auth";
 import { getPrisma } from "@/lib/db";
 import { productAdminSchema } from "@/lib/validation";
@@ -14,7 +20,7 @@ export async function GET() {
       include: { category: { select: { name: true, slug: true } } },
       orderBy: { updatedAt: "desc" },
     });
-    return NextResponse.json({ products });
+    return privateJson({ products });
   } catch (error) {
     return apiErrorResponse(error);
   }
@@ -23,6 +29,7 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     if (!(await requireAdmin())) throw new ApiError("Administrator access required.", 403);
+    assertSameOrigin(request);
     const input = await readJson(request, productAdminSchema);
     const prisma = await getPrisma();
     const category = await prisma.category.findUnique({
@@ -45,7 +52,7 @@ export async function POST(request: Request) {
         categoryId: category.id,
       },
     });
-    return NextResponse.json({ product }, { status: 201 });
+    return privateJson({ product }, { status: 201 });
   } catch (error) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&

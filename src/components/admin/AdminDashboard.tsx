@@ -166,6 +166,21 @@ export default function AdminDashboard() {
             </form>
           </section>
 
+          <section className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white p-6">
+            <div>
+              <h2 className="text-xl font-bold">Newsletter signups</h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Export addresses that explicitly consented to product updates. Automated emails are not enabled.
+              </p>
+            </div>
+            <a
+              className="rounded-md bg-[#075367] px-5 py-3 text-sm font-semibold text-white hover:bg-[#063f4e]"
+              href="/api/admin/newsletter/export"
+            >
+              Download CSV
+            </a>
+          </section>
+
           <section className="rounded-lg border border-slate-200 bg-white p-6">
             <h2 className="mb-4 text-xl font-bold">Recent orders</h2>
             {orders.length === 0 ? <p className="text-sm text-slate-600">No orders have been placed.</p> : (
@@ -181,10 +196,26 @@ export default function AdminDashboard() {
                         <td>{order.paymentStatus.replaceAll("_", " ")}</td>
                         <td>
                           <select aria-label={`Status for ${order.orderNumber}`} className="rounded border border-slate-300 px-2 py-1" onChange={(event) => void changeOrderStatus(order.id, event.target.value)} value={order.status}>
-                            {order.status === "PLACED" && <option value="PLACED">Placed</option>}
-                            <option value="PROCESSING">Processing</option>
-                            <option value="SHIPPED">Shipped</option>
-                            <option value="CANCELED">Canceled</option>
+                            {order.status === "PLACED" && (
+                              <>
+                                <option value="PLACED" disabled>Placed</option>
+                                <option value="PROCESSING">Processing</option>
+                                <option value="CANCELED">Canceled</option>
+                              </>
+                            )}
+                            {order.status === "PROCESSING" && (
+                              <>
+                                <option value="PROCESSING" disabled>Processing</option>
+                                <option value="SHIPPED">Shipped</option>
+                                <option value="CANCELED">Canceled</option>
+                              </>
+                            )}
+                            {order.status === "SHIPPED" && (
+                              <option value="SHIPPED" disabled>Shipped</option>
+                            )}
+                            {order.status === "CANCELED" && (
+                              <option value="CANCELED" disabled>Canceled</option>
+                            )}
                           </select>
                         </td>
                       </tr>

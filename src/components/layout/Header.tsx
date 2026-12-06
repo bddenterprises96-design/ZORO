@@ -4,6 +4,7 @@ import MegaMenu from "@/components/layout/MegaMenu";
 import Navigation from "@/components/layout/Navigation";
 import TopBar from "@/components/layout/TopBar";
 import CartLink from "@/components/layout/CartLink";
+import AccountLink from "@/components/layout/AccountLink";
 
 export default function Header() {
   return (
@@ -34,7 +35,7 @@ export default function Header() {
         <div className="ml-auto flex shrink-0 items-center gap-4 text-[11px] font-semibold text-slate-700">
           <Link className="hidden hover:text-[#087b8c] md:block" href="/products">Product lookup</Link>
           <Link className="hidden hover:text-[#087b8c] md:block" href="/contact">Support</Link>
-          <Link className="hover:text-[#087b8c]" href="/account">Sign in</Link>
+          <AccountLink />
           <CartLink />
         </div>
       </div>

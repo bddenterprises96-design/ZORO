@@ -140,3 +140,23 @@ model ContactRequest {
 
   @@index([status, createdAt])
 }
+
+model ApiRateLimit {
+  bucketKey       String @id
+  windowStartedAt Int
+  attempts        Int
+
+  @@index([windowStartedAt])
+}
+
+model NewsletterSubscription {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  consentedAt DateTime @default(now())
+  source      String   @default("FOOTER")
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([active, consentedAt])
+}

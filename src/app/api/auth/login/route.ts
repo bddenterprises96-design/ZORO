@@ -1,13 +1,21 @@
 import { compare } from "bcryptjs";
-import { NextResponse } from "next/server";
-import { apiErrorResponse, ApiError, readJson } from "@/lib/api";
+import {
+  apiErrorResponse,
+  ApiError,
+  assertSameOrigin,
+  privateJson,
+  readJson,
+} from "@/lib/api";
 import { attachGuestCartToUser } from "@/lib/cart";
 import { createUserSession } from "@/lib/auth";
 import { getPrisma } from "@/lib/db";
+import { enforceRateLimit } from "@/lib/rate-limit";
 import { loginSchema } from "@/lib/validation";
 
 export async function POST(request: Request) {
   try {
+    assertSameOrigin(request);
+    await enforceRateLimit(request, "auth-login", 10, 900);
     const input = await readJson(request, loginSchema);
     const prisma = await getPrisma();
     const user = await prisma.user.findUnique({
@@ -20,7 +28,7 @@ export async function POST(request: Request) {
 
     await createUserSession(user.id);
     await attachGuestCartToUser(user.id);
-    return NextResponse.json({
+    return privateJson({
       user: { id: user.id, name: user.name, email: user.email, role: user.role },
     });
   } catch (error) {

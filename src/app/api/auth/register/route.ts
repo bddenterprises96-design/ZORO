@@ -1,14 +1,22 @@
 import { hash } from "bcryptjs";
-import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
-import { apiErrorResponse, ApiError, readJson } from "@/lib/api";
+import {
+  apiErrorResponse,
+  ApiError,
+  assertSameOrigin,
+  privateJson,
+  readJson,
+} from "@/lib/api";
 import { attachGuestCartToUser } from "@/lib/cart";
 import { createUserSession } from "@/lib/auth";
 import { getPrisma } from "@/lib/db";
+import { enforceRateLimit } from "@/lib/rate-limit";
 import { registerSchema } from "@/lib/validation";
 
 export async function POST(request: Request) {
   try {
+    assertSameOrigin(request);
+    await enforceRateLimit(request, "auth-register", 5, 3600);
     const input = await readJson(request, registerSchema);
     const prisma = await getPrisma();
     const user = await prisma.user.create({
@@ -22,7 +30,7 @@ export async function POST(request: Request) {
 
     await createUserSession(user.id);
     await attachGuestCartToUser(user.id);
-    return NextResponse.json({ user }, { status: 201 });
+    return privateJson({ user }, { status: 201 });
   } catch (error) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&

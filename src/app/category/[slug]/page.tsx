@@ -5,7 +5,11 @@ import Link from "next/link";
 import ProductFilters from "@/components/products/ProductFilters";
 import ProductGrid from "@/components/products/ProductGrid";
 import Container from "@/components/ui/Container";
-import { getCategoryBySlug, getProductsByCategory } from "@/lib/catalog";
+import {
+  getCategories,
+  getCategoryBySlug,
+  getProductsByCategory,
+} from "@/lib/catalog";
 
 export default function CategoryPage({
   params,
@@ -24,9 +28,10 @@ async function CategoryContent({
 }) {
   await connection();
   const { slug } = await params;
-  const [category, categoryProducts] = await Promise.all([
+  const [category, categoryProducts, categories] = await Promise.all([
     getCategoryBySlug(slug),
     getProductsByCategory(slug),
+    getCategories(),
   ]);
   if (!category) notFound();
 
@@ -51,7 +56,11 @@ async function CategoryContent({
             <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-slate-800">
               Departments
             </h2>
-            <ProductFilters currentSlug={slug} vertical />
+            <ProductFilters
+              categories={categories}
+              currentSlug={slug}
+              vertical
+            />
           </aside>
           <section aria-labelledby="category-products-title">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">

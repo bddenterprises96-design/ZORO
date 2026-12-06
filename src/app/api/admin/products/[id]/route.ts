@@ -1,6 +1,11 @@
-import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
-import { apiErrorResponse, ApiError, readJson } from "@/lib/api";
+import {
+  apiErrorResponse,
+  ApiError,
+  assertSameOrigin,
+  privateJson,
+  readJson,
+} from "@/lib/api";
 import { requireAdmin } from "@/lib/auth";
 import { getPrisma } from "@/lib/db";
 import { productAdminSchema } from "@/lib/validation";
@@ -10,6 +15,7 @@ type RouteContext = { params: Promise<{ id: string }> };
 export async function PATCH(request: Request, context: RouteContext) {
   try {
     if (!(await requireAdmin())) throw new ApiError("Administrator access required.", 403);
+    assertSameOrigin(request);
     const { id } = await context.params;
     const input = await readJson(request, productAdminSchema);
     const prisma = await getPrisma();
@@ -34,7 +40,7 @@ export async function PATCH(request: Request, context: RouteContext) {
         categoryId: category.id,
       },
     });
-    return NextResponse.json({ product });
+    return privateJson({ product });
   } catch (error) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -52,9 +58,10 @@ export async function PATCH(request: Request, context: RouteContext) {
   }
 }
 
-export async function DELETE(_request: Request, context: RouteContext) {
+export async function DELETE(request: Request, context: RouteContext) {
   try {
     if (!(await requireAdmin())) throw new ApiError("Administrator access required.", 403);
+    assertSameOrigin(request);
     const { id } = await context.params;
     const prisma = await getPrisma();
     const result = await prisma.product.updateMany({
@@ -62,7 +69,7 @@ export async function DELETE(_request: Request, context: RouteContext) {
       data: { active: false },
     });
     if (result.count === 0) throw new ApiError("Product not found.", 404);
-    return NextResponse.json({ success: true });
+    return privateJson({ success: true });
   } catch (error) {
     return apiErrorResponse(error);
   }

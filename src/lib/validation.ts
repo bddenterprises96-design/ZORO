@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export const MAX_CART_ITEM_QUANTITY = 100;
+
 export const registerSchema = z.object({
   name: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(254),
@@ -21,14 +23,14 @@ export const addCartItemSchema = z
   .object({
     productSlug: z.string().trim().min(1).max(150).optional(),
     sku: z.string().trim().min(1).max(80).optional(),
-    quantity: z.number().int().min(1).max(100),
+    quantity: z.number().int().min(1).max(MAX_CART_ITEM_QUANTITY),
   })
   .refine((value) => Boolean(value.productSlug || value.sku), {
     message: "A product slug or SKU is required.",
   });
 
 export const updateCartItemSchema = z.object({
-  quantity: z.number().int().min(1).max(100),
+  quantity: z.number().int().min(1).max(MAX_CART_ITEM_QUANTITY),
 });
 
 export const checkoutSchema = z.object({
@@ -47,6 +49,13 @@ export const contactSchema = z.object({
   email: z.string().trim().email().max(254),
   subject: z.string().trim().min(3).max(150),
   message: z.string().trim().min(10).max(5000),
+});
+
+export const newsletterSchema = z.object({
+  email: z.string().trim().email().max(254),
+  consent: z.boolean().refine((value) => value, {
+    message: "Please consent to receive product updates by email.",
+  }),
 });
 
 export const productAdminSchema = z.object({

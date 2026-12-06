@@ -1,6 +1,11 @@
-import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
-import { apiErrorResponse, ApiError, readJson } from "@/lib/api";
+import {
+  apiErrorResponse,
+  ApiError,
+  assertSameOrigin,
+  privateJson,
+  readJson,
+} from "@/lib/api";
 import { requireAdmin } from "@/lib/auth";
 import { getPrisma } from "@/lib/db";
 import { orderStatusSchema } from "@/lib/validation";
@@ -10,6 +15,7 @@ type RouteContext = { params: Promise<{ id: string }> };
 export async function PATCH(request: Request, context: RouteContext) {
   try {
     if (!(await requireAdmin())) throw new ApiError("Administrator access required.", 403);
+    assertSameOrigin(request);
     const { id } = await context.params;
     const input = await readJson(request, orderStatusSchema);
     const prisma = await getPrisma();
@@ -19,14 +25,36 @@ export async function PATCH(request: Request, context: RouteContext) {
         include: { items: { select: { productId: true, quantity: true } } },
       });
       if (!current) throw new ApiError("Order not found.", 404);
-      if (current.status === "CANCELED" && input.status !== "CANCELED") {
-        throw new ApiError("A canceled order cannot be reopened.", 409);
-      }
-      if (current.status === "SHIPPED" && input.status === "CANCELED") {
-        throw new ApiError("A shipped order cannot be canceled.", 409);
+      const allowedTransitions: Record<string, readonly string[]> = {
+        PLACED: ["PROCESSING", "CANCELED"],
+        PROCESSING: ["SHIPPED", "CANCELED"],
+        SHIPPED: [],
+        CANCELED: [],
+      };
+      if (
+        current.status !== input.status &&
+        !allowedTransitions[current.status]?.includes(input.status)
+      ) {
+        throw new ApiError("That order status transition is not allowed.", 409);
       }
 
-      if (input.status === "CANCELED" && current.status !== "CANCELED") {
+      if (current.status === input.status) {
+        return {
+          id: current.id,
+          orderNumber: current.orderNumber,
+          status: current.status,
+        };
+      }
+
+      const updated = await transaction.order.updateMany({
+        where: { id, status: current.status },
+        data: { status: input.status },
+      });
+      if (updated.count !== 1) {
+        throw new ApiError("The order changed. Refresh and try again.", 409);
+      }
+
+      if (input.status === "CANCELED") {
         for (const item of current.items) {
           if (item.productId) {
             await transaction.product.update({
@@ -37,13 +65,13 @@ export async function PATCH(request: Request, context: RouteContext) {
         }
       }
 
-      return transaction.order.update({
-        where: { id },
-        data: { status: input.status },
-        select: { id: true, orderNumber: true, status: true },
-      });
+      return {
+        id: current.id,
+        orderNumber: current.orderNumber,
+        status: input.status,
+      };
     });
-    return NextResponse.json({ order });
+    return privateJson({ order });
   } catch (error) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
